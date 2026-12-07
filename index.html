@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>⚽ PENALTY SHOOTOUT - Arsenal vs Tottenham | Emmanuel Maina Wanjohi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0a0a0a;color:white;overflow-x:hidden}
+header{background:#000;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e10600}
+.logo{font-weight:900;font-size:18px}.logo span{color:#e10600}
+.scoreboard{background:linear-gradient(90deg,#EF0107,#000,#132257);padding:14px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.team{text-align:center;font-size:13px}.team .emoji{font-size:30px;display:block}
+.vs{font-size:22px;color:#FFD700}
+.score-big{font-size:32px;color:#FFD700}
+/* STADIUM */
+#stadium{position:relative;width:100%;max-width:480px;height:560px;margin:10px auto;overflow:hidden;border-radius:18px;border:3px solid #333;
+background:linear-gradient(to bottom,#1a237e 0%,#1a237e 28%,#2e7d32 28%,#2e7d32 100%)}
+.crowd{position:absolute;top:0;left:0;right:0;height:110px;background:
+radial-gradient(circle at 10% 30%, #ffeb3b 6px, transparent 7px),
+radial-gradient(circle at 30% 60%, #fff 6px, transparent 7px),
+radial-gradient(circle at 50% 20%, #ff5722 6px, transparent 7px),
+radial-gradient(circle at 70% 50%, #03a9f4 6px, transparent 7px),
+radial-gradient(circle at 90% 30%, #e91e63 6px, transparent 7px),
+#283593;background-size:40px 40px;display:flex;align-items:center;justify-content:center}
+.crowd span{background:rgba(0,0,0,.6);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.lights{position:absolute;top:110px;left:10%;right:10%;height:8px;background:#fff;box-shadow:0 0 20px #fff;border-radius:10px;opacity:.9}
+.stand{position:absolute;top:118px;left:0;right:0;text-align:center;font-size:11px;color:#fff;background:#000;padding:4px;letter-spacing:2px}
+/* PITCH */
+.pitch{position:absolute;top:135px;bottom:0;left:0;right:0;
+background:repeating-linear-gradient(to bottom,#43a047 0%,#43a047 45px,#388e3c 45px,#388e3c 90px)}
+.goal{position:absolute;top:145px;left:50%;transform:translateX(-50%);width:78%;height:145px;border:5px solid white;border-top:none;background:rgba(255,255,255,.15);border-radius:0 0 10px 10px;box-shadow:inset 0 0 30px rgba(0,0,0,.3)}
+.goal-net{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0 2px,transparent 2px 8px)}
+.goal-post{position:absolute;top:140px;left:8%;width:84%;height:10px;background:white;border-radius:10px;box-shadow:0 0 10px white}
+.keeper{position:absolute;top:225px;left:50%;transform:translateX(-50%);font-size:48px;transition:all .35s;z-index:5;text-shadow:0 5px 10px rgba(0,0,0,.5)}
+.ball{position:absolute;bottom:55px;left:50%;transform:translateX(-50%);font-size:42px;transition:all .5s cubic-bezier(.2,.8,.3,1);z-index:6;filter:drop-shadow(0 5px 5px rgba(0,0,0,.5))}
+.player{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:50px;z-index:4}
+.penalty-spot{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);width:10px;height:10px;background:white;border-radius:50%}
+.line{position:absolute;bottom:0;left:10%;right:10%;height:3px;background:rgba(255,255,255,.6)}
+#msg{position:absolute;top:310px;left:0;right:0;text-align:center;font-size:38px;font-weight:900;text-shadow:0 3px 10px #000;z-index:10;pointer-events:none}
+#msg small{display:block;font-size:16px;color:#FFD700;margin-top:5px}
+#flash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;z-index:20}
+.controls{padding:12px;max-width:480px;margin:auto}
+.controls h3{text-align:center;margin-bottom:10px;font-size:15px}
+.aim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.aim-grid button{padding:16px 5px;border-radius:14px;border:2px solid #444;background:#1a1a1a;color:white;font-size:20px;font-weight:bold;cursor:pointer}
+.aim-grid button:active{background:#e10600;transform:scale(.95)}
+.aim-grid button span{display:block;font-size:11px;color:#aaa}
+.btn{background:#e10600;color:white;border:none;padding:14px 26px;border-radius:25px;font-weight:900;font-size:16px;cursor:pointer;display:block;margin:12px auto}
+.btn.green{background:#00a651}
+.stats{display:flex;justify-content:center;gap:8px;margin:8px;flex-wrap:wrap}
+.stat{background:#1a1a1a;padding:8px 12px;border-radius:20px;font-size:12px;border:1px solid #333}
+.team-select{display:flex;gap:10px;justify-content:center;margin:10px}
+.team-select button{padding:10px 16px;border-radius:20px;border:2px solid #333;background:#222;color:white;font-weight:bold;cursor:pointer}
+.team-select button.active{border-color:#FFD700;background:#333}
+.creator{text-align:center;padding:15px;color:#888;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header><div class="logo">⚽ PENALTY<span> SHOOTOUT</span></div><div style="font-size:13px;font-weight:bold">🏆 BEST: <span id="best" style="color:#FFD700">0</span></div></header>
+
+<div class="scoreboard">
+<div class="team"><span class="emoji" id="myEmoji">🔴</span><span id="myTeamName">ARSENAL</span><div class="score-big" id="myScore">0</div></div>
+<div><div class="vs">VS</div><div style="font-size:11px">ROUND <span id="round">1</span>/5</div><div style="font-size:11px;color:#FFD700" id="timer">⏱️ 5</div></div>
+<div class="team"><span class="emoji">⚪</span><span id="oppName">TOTTENHAM</span><div class="score-big" id="oppScore">0</div></div>
+</div>
+
+<div class="team-select">
+<button class="active" onclick="pickTeam('ARSENAL','🔴','TOTTENHAM',this)">🔴 Arsenal</button>
+<button onclick="pickTeam('TOTTENHAM','⚪','ARSENAL',this)">⚪ Tottenham</button>
+<button onclick="pickTeam('MAN CITY','🩵','LIVERPOOL',this)">🩵 Man City</button>
+<button onclick="pickTeam('KENYA','🇰🇪','NIGERIA',this)">🇰🇪 Kenya</button>
+</div>
+
+<div id="stadium">
+<div class="crowd"><span>🏟️ EMIRATES STADIUM • 60,000 FANS • NORTH LONDON DERBY 🔥</span></div>
+<div class="lights"></div>
+<div class="stand">★ ★ ★ NORTH LONDON DERBY ★ ★ ★</div>
+<div class="pitch"></div>
+<div class="goal"><div class="goal-net"></div></div>
+<div class="goal-post"></div>
+<div class="keeper" id="keeper">🧤</div>
+<div class="penalty-spot"></div>
+<div class="ball" id="ball">⚽</div>
+<div class="player">🏃</div>
+<div class="line"></div>
+<div id="msg">PICK WHERE<br>TO SHOOT! 👇</div>
+<div id="flash"></div>
+</div>
+
+<div class="stats">
+<div class="stat">🎯 Goals: <span id="goals">0</span></div>
+<div class="stat">🧤 Saved: <span id="saved">0</span></div>
+<div class="stat">❌ Missed: <span id="missed">0</span></div>
+<div class="stat">🔥 Streak: <span id="streak">0</span></div>
+</div>
+
+<div class="controls">
+<h3>🎯 TAP WHERE TO SHOOT - Keeper will dive!</h3>
+<div class="aim-grid">
+<button onclick="shoot('top-left')">↖️<span>TOP LEFT</span></button>
+<button onclick="shoot('top-center')">⬆️<span>TOP CENTER</span></button>
+<button onclick="shoot('top-right')">↗️<span>TOP RIGHT</span></button>
+<button onclick="shoot('mid-left')">⬅️<span>LEFT</span></button>
+<button onclick="shoot('mid-center')">🎯<span>CENTER</span></button>
+<button onclick="shoot('mid-right')">➡️<span>RIGHT</span></button>
+<button onclick="shoot('bot-left')">↙️<span>BOT LEFT</span></button>
+<button onclick="shoot('bot-center')">⬇️<span>LOW CENTER</span></button>
+<button onclick="shoot('bot-right')">↘️<span>BOT RIGHT</span></button>
+</div>
+<button class="btn green" onclick="resetGame()">🔄 PLAY AGAIN</button>
+<button class="btn" onclick="shareScore()">📱 Share Score</button>
+</div>
+
+<div class="creator">
+👑 Created By <b style="color:white">Emmanuel Maina Wanjohi</b><br>
+From Kariko, Kenya 🇰🇪 • Arsenal vs Tottenham • Penalty Shootout<br>
+<a href="game.html" style="color:#0095f6">🏎️ Car Game</a> • <a href="jobs.html" style="color:#0095f6">💼 JOBGRAM</a> • <a href="index.html" style="color:#0095f6">🇩🇪 German Cars</a>
+</div>
+
+<script>
+let myScore=0, oppScore=0, round=1, goals=0, saved=0, missed=0, streak=0, bestStreak=0, canShoot=true;
+let best = localStorage.getItem('penaltyBest') || 0;
+document.getElementById('best').textContent = best;
+let myTeam='ARSENAL';
+
+function pickTeam(name, emoji, opp, btn){
+  myTeam=name;
+  document.getElementById('myTeamName').textContent=name;
+  document.getElementById('myEmoji').textContent=emoji;
+  document.getElementById('oppName').textContent=opp;
+  document.querySelectorAll('.team-select button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  resetGame();
+}
+
+function shoot(dir){
+  if(!canShoot) return;
+  canShoot=false;
+  const ball=document.getElementById('ball');
+  const keeper=document.getElementById('keeper');
+  const msg=document.getElementById('msg');
+
+  const pos = {
+    'top-left':{left:'22%',top:'155px'},
+    'top-center':{left:'50%',top:'155px'},
+    'top-right':{left:'78%',top:'155px'},
+    'mid-left':{left:'22%',top:'210px'},
+    'mid-center':{left:'50%',top:'210px'},
+    'mid-right':{left:'78%',top:'210px'},
+    'bot-left':{left:'22%',top:'265px'},
+    'bot-center':{left:'50%',top:'265px'},
+    'bot-right':{left:'78%',top:'265px'}
+  };
+  const keeperDirs = ['top-left','top-center','top-right','mid-left','mid-center','mid-right','bot-left','bot-center','bot-right'];
+  const keeperPick = keeperDirs[Math.floor(Math.random()*keeperDirs.length)];
+
+  // Keeper dives
+  keeper.style.left = pos[keeperPick].left;
+  keeper.style.top = pos[keeperPick].top;
+
+  // Ball flies
+  setTimeout(()=>{
+    ball.style.left = pos[dir].left;
+    ball.style.top = pos[dir].top;
+    ball.style.bottom = 'auto';
+  }, 200);
+
+  setTimeout(()=>{
+    const isSave = keeperPick === dir;
+    const isMiss = Math.random() < 0.12; // 12% miss chance - hits post
+    const flash = document.getElementById('flash');
+    if(isMiss){
+      missed++; streak=0;
+      msg.innerHTML = '💥 OFF THE POST!<span>So close! Hit the post!</span>';
+      if(navigator.vibrate) navigator.vibrate(100);
+    } else if(isSave){
+      saved++; streak=0; oppScore++;
+      msg.innerHTML = '🧤 SAVED!<span>Keeper read it! Tottenham scores!</span>';
+      flash.style.background='red'; flash.style.opacity='0.3';
+      setTimeout(()=>flash.style.opacity='0',300);
+      if(navigator.vibrate) navigator.vibrate(200);
+    } else {
+      goals++; myScore++; streak++; bestStreak=Math.max(bestStreak,streak);
+      msg.innerHTML = streak>=3 ? '🔥🔥🔥 GOAL! HAT-TRICK STREAK!<span>TOP BINS! What a finish!</span>' : streak>=2 ? '⚽ GOAL! ON FIRE!<span>Keeper had no chance!</span>' : '⚽ GOAL!!!<span>Top corner! Crowd goes wild!</span>';
+      flash.style.background='gold'; flash.style.opacity='0.4';
+      setTimeout(()=>flash.style.opacity='0',300);
+      if(navigator.vibrate) navigator.vibrate([100,50,100]);
+    }
+    updateUI();
+    // Next round
+    setTimeout(()=>{
+      round++;
+      if(round>5){ endGame(); }
+      else{
+        // Reset ball & keeper
+        ball.style.left='50%'; ball.style.top='auto'; ball.style.bottom='55px';
+        keeper.style.left='50%'; keeper.style.top='225px';
+        msg.innerHTML = `ROUND ${round}<br><span>Your turn! Pick a corner!</span>`;
+        document.getElementById('round').textContent=round;
+        canShoot=true;
+      }
+    }, 1800);
+  }, 800);
+}
+
+function updateUI(){
+  document.getElementById('myScore').textContent=myScore;
+  document.getElementById('oppScore').textContent=oppScore;
+  document.getElementById('goals').textContent=goals;
+  document.getElementById('saved').textContent=saved;
+  document.getElementById('missed').textContent=missed;
+  document.getElementById('streak').textContent=streak;
+}
+function resetGame(){
+  myScore=0; oppScore=0; round=1; goals=0; saved=0; missed=0; streak=0; canShoot=true;
+  document.getElementById('round').textContent=1;
+  const ball=document.getElementById('ball'); ball.style.left='50%'; ball.style.top='auto'; ball.style.bottom='55px';
+  const k=document.getElementById('keeper'); k.style.left='50%'; k.style.top='225px';
+  document.getElementById('msg').innerHTML='PICK WHERE<br>TO SHOOT! 👇';
+  updateUI();
+}
+function endGame(){
+  canShoot=false;
+  const msg=document.getElementById('msg');
+  if(myScore>best){ best=myScore; localStorage.setItem('penaltyBest',best); document.getElementById('best').textContent=best; }
+  if(myScore>oppScore){
+    msg.innerHTML=`🏆 ${myTeam} WIN!!!<small>You won ${myScore}-${oppScore}! Champion!</small>`;
+  } else if(myScore===oppScore){
+    msg.innerHTML=`🤝 DRAW ${myScore}-${oppScore}<small>Rematch! Play again!</small>`;
+  } else {
+    msg.innerHTML=`😭 LOST ${myScore}-${oppScore}<small>Keeper was too good. Revenge?</small>`;
+  }
+  setTimeout(()=>{ alert(`FULL TIME!\n${myTeam} ${myScore} - ${oppScore} Opponent\nGoals: ${goals} | Best Streak: ${bestStreak}\n\nTap PLAY AGAIN for revenge!`); }, 500);
+}
+function shareScore(){
+  const text=`I scored ${myScore} goals in PENALTY SHOOTOUT by Emmanuel Maina Wanjohi! ${myTeam} vs Tottenham! Can you beat me? ⚽🏆`;
+  if(navigator.share) navigator.share({text:text});
+  else alert(text);
+}
+</script>
+</body>
+</html>
